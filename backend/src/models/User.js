@@ -70,7 +70,8 @@ const userSchema = new mongoose.Schema(
 );
 
 // ─── Indexes ───
-userSchema.index({ email: 1 }, { unique: true });
+// NOTE: email index is already created by `unique: true` in the field definition above.
+// Only add additional indexes here that are NOT already implicit from the schema.
 userSchema.index({ name: 'text' });
 userSchema.index({ is_online: 1 });
 
